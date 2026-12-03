@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Figura {
+  id           Int      @id @default(autoincrement())
+  nombre       String
+  dificultad   String
+  descripcion  String
+  imagen_final String
+  pasos        Paso[]
+}
+
+model Paso {
+  id           Int    @id @default(autoincrement())
+  numero_paso  Int
+  instruccion  String
+  svg_diagrama String
+  figuraId     Int
+  figura       Figura @relation(fields: [figuraId], references: [id], onDelete: Cascade)
+
+  @@unique([figuraId, numero_paso])
+}

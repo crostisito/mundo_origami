@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Paleta Neo-Chinoiserie: Papel Xuan, Tinta Sumi, Bermellón y Oro */
+  --bg-xuan: #f4efe6;
+  --bg-xuan-pattern: #ebe3d5;
+  --surface: #fcfaf5;
+  --surface-tint: #f1e9dc;
+  --ink: #1a1817;
+  --ink-muted: #5a534c;
+  --border: #d8ccb8;
+  --border-strong: #bfa988;
+
+  /* Acentos Imperiales */
+  --vermilion: #b82925;
+  --vermilion-dark: #8f1d1a;
+  --vermilion-glow: rgba(184, 41, 37, 0.14);
+  --imperial-gold: #b58938;
+  --jade-bg: #e2ede8;
+  --jade-text: #1e5641;
+  --amber-bg: #f8ebd4;
+  --amber-text: #8c5319;
+
+  /* Geometría y Sombras */
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --shadow-paper: 0 10px 30px -10px rgba(26, 24, 23, 0.08), 0 2px 6px rgba(26, 24, 23, 0.04);
+  --shadow-hover: 0 18px 36px -12px rgba(184, 41, 37, 0.15), 0 4px 12px rgba(26, 24, 23, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-xuan);
+  /* Textura sutil de celosía china moderna en el fondo */
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(181, 137, 56, 0.07), transparent 60%),
+    linear-gradient(to right, rgba(191, 169, 136, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 169, 136, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: var(--ink);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Barra superior estilo pergamino con acento dorado */
+.top-bar {
+  background-color: rgba(252, 250, 245, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(181, 137, 56, 0.25);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.top-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Marca con estética de Sello Chino (Yìnzhāng / 印章) */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  transition: opacity 0.2s ease;
+}
+
+.brand:hover {
+  opacity: 0.85;
+}
+
+.brand__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif SC', serif;
+  font-weight: 700;
+  background-color: var(--vermilion);
+  color: #fcfaf5;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1.5px solid var(--vermilion-dark);
+  box-shadow: inset 0 0 0 1.5px rgba(252, 250, 245, 0.35), 0 2px 6px var(--vermilion-glow);
+}
+
+.brand__title {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.top-bar__subtitle {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-left: 12px;
+  border-left: 2px solid var(--imperial-gold);
+}
+
+.main-content {
+  padding: 44px 24px 80px;
+}
+
+/* Cabecera editorial */
+.hero {
+  position: relative;
+  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 72px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--vermilion), var(--imperial-gold));
+  border-radius: 2px;
+}
+
+.hero h1 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  max-width: 62ch;
+}
+
+.status-msg {
+  padding: 28px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  text-align: center;
+  box-shadow: var(--shadow-paper);
+}
+
+/* Grid y Tarjetas con marco doble tradicional */
+.figures-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.figure-card {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-paper);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+
+/* Marco interior sutil estilo pintura china */
+.figure-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(191, 169, 136, 0.35);
+  border-radius: calc(var(--radius-lg) - 4px);
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+
+.figure-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--imperial-gold);
+  box-shadow: var(--shadow-hover);
+}
+
+.figure-card:hover::before {
+  border-color: rgba(184, 41, 37, 0.28);
+}
+
+.figure-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.figure-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  font-size: 1.9rem;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  box-shadow: inset 0 2px 4px rgba(26, 24, 23, 0.04);
+}
+
+.figure-card__title {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.figure-card__desc {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.figure-card__footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Badges estilo Jade y Ámbar */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.badge--fácil {
+  background-color: var(--jade-bg);
+  color: var(--jade-text);
+  border-color: rgba(30, 86, 65, 0.2);
+}
+
+.badge--intermedio {
+  background-color: var(--amber-bg);
+  color: var(--amber-text);
+  border-color: rgba(140, 83, 25, 0.22);
+}
+
+/* Botones con carácter táctil */
+.btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, #c6322e 0%, var(--vermilion) 100%);
+  color: #fcfaf5;
+  box-shadow: 0 3px 10px var(--vermilion-glow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--vermilion) 0%, var(--vermilion-dark) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(184, 41, 37, 0.28);
+}
+
+.btn--secondary {
+  background-color: var(--surface-tint);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background-color: #e6dccb;
+  border-color: var(--ink-muted);
+}
+
+.btn--ghost {
+  background: none;
+  color: var(--ink-muted);
+  padding: 6px 12px;
+}
+
+.btn--ghost:hover {
+  color: var(--vermilion);
+  background-color: rgba(184, 41, 37, 0.06);
+}
+
+/* Vista de Tutorial */
+.tutorial__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tutorial__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.step-counter {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+/* Barra de progreso con degradado Bermellón -> Oro Imperial */
+.progress-wrap {
+  width: 100%;
+  height: 7px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--vermilion) 0%, var(--imperial-gold) 100%);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tarjeta principal del taller de plegado */
+.tutorial-card {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-paper);
+}
+
+/* Adorno superior tipo barra de pergamino */
+.tutorial-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--vermilion), var(--imperial-gold), var(--vermilion), transparent);
+}
+
+.tutorial-card__top {
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tutorial-card__top h2 {
+  font-family: 'Noto Serif SC', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.tutorial-card__desc {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+.tutorial-card__body {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+/* Mesa de trabajo para el diagrama SVG */
+.svg-stage {
+  position: relative;
+  background-color: var(--surface-tint);
+  background-image:
+    linear-gradient(45deg, rgba(181, 137, 56, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(181, 137, 56, 0.06) 25%, transparent 25%);
+  background-size: 24px 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 10px rgba(26, 24, 23, 0.05);
+}
+
+/* Esquinas decorativas en el escenario SVG */
+.svg-stage::before,
+.svg-stage::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--vermilion);
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.svg-stage::before {
+  top: 8px;
+  left: 8px;
+  border-width: 2px 0 0 2px;
+}
+
+.svg-stage::after {
+  bottom: 8px;
+  right: 8px;
+  border-width: 0 2px 2px 0;
+}
+
+.svg-stage svg {
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(26, 24, 23, 0.08));
+}
+
+.instruction-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background-color: rgba(241, 233, 220, 0.45);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.instruction-box__tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--vermilion);
+  background-color: rgba(184, 41, 37, 0.08);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+
+.instruction-box__text {
+  font-size: 1.08rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.tutorial-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+@media (max-width: 720px) {
+  .top-bar__subtitle {
+    display: none;
+  }
+
+  .tutorial-card__body {
+    grid-template-columns: 1fr;
+  }
+
+  .tutorial-card {
+    padding: 22px 18px;
+  }
+}

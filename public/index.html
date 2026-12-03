@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo Origami — Tutoriales Paso a Paso</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-bar__inner">
+      <button id="brand-home" class="brand" type="button">
+        <span class="brand__mark">折り紙</span>
+        <span class="brand__title">Mundo Origami</span>
+      </button>
+      <p class="top-bar__subtitle">Arte del papel · Paso a paso</p>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Vista 1: Catálogo de figuras -->
+    <section id="catalog-view" aria-labelledby="catalog-heading">
+      <div class="hero">
+        <h1 id="catalog-heading">Elige una figura para comenzar</h1>
+        <p>Selecciona un modelo para abrir su guía interactiva con diagramas de pliegue y progreso paso a paso.</p>
+      </div>
+
+      <div id="status-message" class="status-msg" role="status">Cargando figuras...</div>
+      <div id="figures-grid" class="figures-grid" hidden></div>
+    </section>
+
+    <!-- Vista 2: Tutorial paso a paso -->
+    <section id="tutorial-view" class="tutorial" hidden aria-live="polite">
+      <div class="tutorial__header">
+        <button id="back-btn" class="btn btn--ghost" type="button">← Volver a figuras</button>
+        <div class="tutorial__meta">
+          <span id="tutorial-badge" class="badge"></span>
+          <span id="step-counter" class="step-counter">Paso 1 de 1</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+
+      <article class="tutorial-card">
+        <div class="tutorial-card__top">
+          <h2 id="tutorial-title"></h2>
+          <p id="tutorial-desc" class="tutorial-card__desc"></p>
+        </div>
+
+        <div class="tutorial-card__body">
+          <div id="svg-stage" class="svg-stage" aria-label="Diagrama del paso actual"></div>
+
+          <div class="instruction-box">
+            <span id="step-label" class="instruction-box__tag">PASO 1</span>
+            <p id="step-instruction" class="instruction-box__text"></p>
+          </div>
+        </div>
+
+        <div class="tutorial-card__footer">
+          <button id="prev-btn" class="btn btn--secondary" type="button">← Anterior</button>
+          <button id="next-btn" class="btn btn--primary" type="button">Siguiente →</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
